@@ -40,12 +40,5 @@ export const practiceChecklist = [
     title: "Reformulação da relação emocional com o dinheiro",
     objective: "Substituir associações negativas por reforço emocional positivo",
     technique: "Ancoragem emocional positiva"
-  },
-  {
-    id: "geral_1",
-    segment: "Geral",
-    title: "Escrita diária no Diário de Vitória",
-    objective: "Reforçar autoconfiança e progresso",
-    technique: "Diálogo interno reformulado"
   }
 ];

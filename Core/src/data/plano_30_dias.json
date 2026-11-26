@@ -1,0 +1,53 @@
+{
+ "versao": 1,
+ "montagem": "instrucao = acao + como[vak] + ajustes[dimensao_da_fase][nivel_do_usuario] (a fase 1 nao tem ajuste)",
+ "dias": [
+  {"dia": 1, "fase": "Perceber", "dimensao_ajuste": null, "titulo": "Ponto de partida", "acao": "Escolha 1 objetivo para estes 30 dias e defina como vai saber que melhorou.", "como": {"V": "Escreva o objetivo em um cartão e deixe à vista.", "A": "Grave um áudio de 30 s dizendo o objetivo e ouça uma vez.", "C": "Escreva à mão e guarde o papel no bolso."}},
+  {"dia": 2, "fase": "Perceber", "dimensao_ajuste": null, "titulo": "Check do corpo", "acao": "Pare 2 minutos e note onde sente tensão agora.", "como": {"V": "Desenhe um boneco simples e marque os pontos tensos.", "A": "Descreva em voz baixa o que sente, parte por parte.", "C": "Passe a atenção da cabeça aos pés, soltando cada parte."}},
+  {"dia": 3, "fase": "Perceber", "dimensao_ajuste": null, "titulo": "Nomear emoções", "acao": "Em 3 momentos do dia, dê um nome à emoção que está sentindo.", "como": {"V": "Anote cada uma com uma cor.", "A": "Diga em voz alta: 'agora estou sentindo...'.", "C": "Coloque a mão onde sente a emoção antes de nomeá-la."}},
+  {"dia": 4, "fase": "Perceber", "dimensao_ajuste": null, "titulo": "Meus gatilhos", "acao": "Anote 1 situação recente que te tirou do eixo: o que houve, o que pensou, o que fez.", "como": {"V": "Faça um fluxo com 3 caixas e setas.", "A": "Conte a situação em um áudio.", "C": "Reconstitua a cena em pé e note a reação do corpo."}},
+  {"dia": 5, "fase": "Perceber", "dimensao_ajuste": null, "titulo": "Minha voz interna", "acao": "Perceba 1 frase negativa que você repete para si e registre.", "como": {"V": "Escreva a frase e observe-a de longe, como uma legenda.", "A": "Repita a frase com voz de desenho animado e note o que muda.", "C": "Escreva em um papel e coloque-o longe de você."}},
+  {"dia": 6, "fase": "Perceber", "dimensao_ajuste": null, "titulo": "Forças que já tenho", "acao": "Liste 3 qualidades suas, cada uma com um exemplo real.", "como": {"V": "Monte um mapa mental das três.", "A": "Conte os exemplos para alguém ou grave.", "C": "Para cada uma, lembre a sensação do momento."}},
+  {"dia": 7, "fase": "Perceber", "dimensao_ajuste": null, "titulo": "Revisão da semana 1", "acao": "Releia o que registrou e escolha 1 padrão que quer mudar.", "como": {"V": "Circule o que se repete.", "A": "Resuma a semana em 1 minuto de áudio.", "C": "Caminhe 5 minutos pensando no padrão escolhido."}},
+  {"dia": 8, "fase": "Regular gatilhos", "dimensao_ajuste": "gatilhos", "titulo": "Pausa 4-6", "acao": "Faça 5 respirações: inspire em 4 s e solte em 6 s.", "como": {"V": "Imagine um círculo crescendo e diminuindo.", "A": "Conte os segundos em voz baixa.", "C": "Ponha a mão na barriga e sinta o movimento."}},
+  {"dia": 9, "fase": "Regular gatilhos", "dimensao_ajuste": "gatilhos", "titulo": "Parar antes de reagir", "acao": "Antes de responder a algo que incomodar, espere 10 segundos.", "como": {"V": "Visualize um sinal vermelho.", "A": "Diga mentalmente: 'pausa'.", "C": "Apoie os dois pés no chão enquanto espera."}},
+  {"dia": 10, "fase": "Regular gatilhos", "dimensao_ajuste": "gatilhos", "titulo": "Ver de fora", "acao": "Reveja um incômodo como se fosse um observador.", "como": {"V": "Imagine a cena numa tela pequena, em preto e branco.", "A": "Narre a cena na terceira pessoa.", "C": "Dê um passo para trás e descreva o que o 'outro você' viveu."}},
+  {"dia": 11, "fase": "Regular gatilhos", "dimensao_ajuste": "gatilhos", "titulo": "Âncora de calma", "acao": "Lembre um momento de tranquilidade e, no auge da lembrança, faça um gesto discreto (unir polegar e indicador). Repita 3 vezes.", "como": {"V": "Veja as cores e detalhes da cena.", "A": "Lembre os sons e diga uma palavra-chave.", "C": "Sinta temperatura e postura antes de fazer o gesto."}},
+  {"dia": 12, "fase": "Regular gatilhos", "dimensao_ajuste": "gatilhos", "titulo": "Reenquadrar", "acao": "Pegue um imprevisto e escreva 2 outras formas de interpretá-lo.", "como": {"V": "Faça três colunas: fato, leitura 1, leitura 2.", "A": "Discuta as leituras em voz alta.", "C": "Escolha uma leitura e faça uma ação pequena baseada nela."}},
+  {"dia": 13, "fase": "Regular gatilhos", "dimensao_ajuste": "gatilhos", "titulo": "Descarga e descanso", "acao": "Reserve 10 minutos para desligar depois da tarefa mais tensa.", "como": {"V": "Olhe para algo distante ou para a natureza, sem celular.", "A": "Ouça uma música calma inteira.", "C": "Alongue-se ou caminhe."}},
+  {"dia": 14, "fase": "Regular gatilhos", "dimensao_ajuste": "gatilhos", "titulo": "Revisão da semana 2", "acao": "Anote qual técnica funcionou melhor e quando usará de novo.", "como": {"V": "Monte um cartão 'quando X, faço Y'.", "A": "Grave o plano 'quando X, faço Y'.", "C": "Ensaie o plano fazendo os movimentos."}},
+  {"dia": 15, "fase": "Reprogramar crenças", "dimensao_ajuste": "crencas", "titulo": "Escolher a crença", "acao": "Escreva 1 frase limitante no formato 'eu não consigo/mereço/sou...'.", "como": {"V": "Escreva grande no topo de uma folha.", "A": "Leia em voz alta uma vez e note o tom.", "C": "Escreva à mão e note o que sente."}},
+  {"dia": 16, "fase": "Reprogramar crenças", "dimensao_ajuste": "crencas", "titulo": "Prova e contraprova", "acao": "Liste 2 fatos que contradizem essa crença.", "como": {"V": "Faça uma tabela a favor x contra.", "A": "Conte os fatos como se defendesse um amigo.", "C": "Procure um objeto ou registro que prove uma conquista."}},
+  {"dia": 17, "fase": "Reprogramar crenças", "dimensao_ajuste": "crencas", "titulo": "Perguntas que abrem", "acao": "Pergunte: 'Sempre? Todos? Comparado com quem?' e responda.", "como": {"V": "Responda ao lado de cada pergunta.", "A": "Faça as perguntas em voz alta.", "C": "Responda andando, uma pergunta por trajeto."}},
+  {"dia": 18, "fase": "Reprogramar crenças", "dimensao_ajuste": "crencas", "titulo": "Nova frase", "acao": "Troque a crença por uma frase realista, com 'estou aprendendo a...'.", "como": {"V": "Use a frase como tela de bloqueio.", "A": "Repita 3 vezes com tom firme.", "C": "Diga em pé, com a postura ereta."}},
+  {"dia": 19, "fase": "Reprogramar crenças", "dimensao_ajuste": "crencas", "titulo": "Passo de prova", "acao": "Faça 1 ação pequena (até 10 min) que a crença dizia para evitar.", "como": {"V": "Marque o passo em uma checklist.", "A": "Avise alguém que você vai fazer.", "C": "Comece pelos primeiros 2 minutos, sem planejar demais."}},
+  {"dia": 20, "fase": "Reprogramar crenças", "dimensao_ajuste": "crencas", "titulo": "Elogio sem desconto", "acao": "Ao receber um elogio ou notar um acerto, registre sem diminuir.", "como": {"V": "Crie um quadro de vitórias.", "A": "Responda apenas 'obrigado'.", "C": "Comemore com um gesto."}},
+  {"dia": 21, "fase": "Reprogramar crenças", "dimensao_ajuste": "crencas", "titulo": "Revisão da semana 3", "acao": "Releia a crença inicial e dê uma nota de 0 a 10 para o quanto ainda acredita nela.", "como": {"V": "Compare as notas num gráfico simples.", "A": "Explique a alguém o que mudou.", "C": "Reescreva a nova frase à mão."}},
+  {"dia": 22, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Âncora de confiança", "acao": "Lembre um momento em que se sentiu capaz e associe a um gesto. Repita 3 vezes.", "como": {"V": "Amplie a imagem na mente: cor e brilho.", "A": "Lembre o que ouviu e crie uma palavra-chave.", "C": "Assuma a postura daquele momento."}},
+  {"dia": 23, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Prioridades", "acao": "Escolha as 3 tarefas mais importantes e descarte 1 que não é essencial.", "como": {"V": "Use uma matriz urgente x importante.", "A": "Explique em voz alta por que escolheu cada uma.", "C": "Use post-its e mova-os."}},
+  {"dia": 24, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Foco em bloco", "acao": "Faça 25 minutos de foco em uma tarefa, sem notificações.", "como": {"V": "Use um cronômetro visível.", "A": "Use som ambiente constante.", "C": "Prepare a mesa antes e levante na pausa."}},
+  {"dia": 25, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Ensaio do futuro", "acao": "Imagine-se lidando bem com um desafio próximo, passo a passo.", "como": {"V": "Veja a cena como um filme.", "A": "Narre o que dirá.", "C": "Ensaie os movimentos e a postura."}},
+  {"dia": 26, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Rede de apoio", "acao": "Peça ajuda ou um retorno a uma pessoa de confiança.", "como": {"V": "Mande uma mensagem escrita e organizada.", "A": "Ligue ou mande um áudio.", "C": "Convide para um café ou uma atividade juntos."}},
+  {"dia": 27, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Escuta ativa", "acao": "Em uma conversa, repita com suas palavras o que entendeu antes de opinar.", "como": {"V": "Observe expressões e postura.", "A": "Preste atenção ao tom de voz.", "C": "Perceba o clima e a própria postura."}},
+  {"dia": 28, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Plano de recaída", "acao": "Escreva o que fará quando o padrão antigo voltar.", "como": {"V": "Desenhe um plano em 3 passos.", "A": "Grave uma mensagem para o 'você' de um dia ruim.", "C": "Monte um kit físico: cartão, música, objeto."}},
+  {"dia": 29, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Meu progresso", "acao": "Compare hoje com o dia 1: o que mudou e o que falta.", "como": {"V": "Faça um antes e depois.", "A": "Conte sua evolução em um áudio.", "C": "Releia seus papéis e separe os mais importantes."}},
+  {"dia": 30, "fase": "Fortalecer recursos", "dimensao_ajuste": "recursos", "titulo": "Fechamento", "acao": "Celebre, escolha 1 hábito para manter e refaça o teste.", "como": {"V": "Registre o hábito no calendário.", "A": "Diga o compromisso em voz alta a alguém.", "C": "Dê a si uma recompensa concreta."}}
+ ],
+ "ajustes": {
+ "gatilhos": {
+  "baixo": "Aplique também em uma situação um pouco mais desafiadora.",
+  "medio": "Faça uma vez em um momento real do dia.",
+  "alto": "Treine primeiro em um momento calmo, por 2 a 3 minutos."
+ },
+ "crencas": {
+  "baixo": "Use também em uma meta nova.",
+  "medio": "Faça com uma situação desta semana.",
+  "alto": "Comece pela situação mais leve; não precisa acreditar de imediato."
+ },
+ "recursos": {
+  "baixo": "Reduza pela metade se precisar; o importante é concluir.",
+  "medio": "Faça como descrito.",
+  "alto": "Amplie um pouco ou ajude alguém a fazer o mesmo."
+ }
+}
+}

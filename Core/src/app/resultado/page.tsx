@@ -1,104 +1,49 @@
 "use client";
 
-import { Target, Share2, RefreshCcw, ShieldAlert, Sparkles, Brain, CheckSquare, Square, Download, Loader2 } from "lucide-react";
+import { Target, Share2, RefreshCcw, ShieldAlert, Sparkles, Brain, Download, Loader2, Zap, ClipboardList } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAssessmentStore } from "@/store/useAssessmentStore";
 import { useAuth } from "@/contexts/AuthContext";
-import { useEffect, useState, useMemo, useRef } from "react";
-import { questionsData } from "@/data/questions";
-import { profilesData } from "@/data/profiles";
-import { practiceChecklist } from "@/data/practice";
+import { useEffect, useState, useMemo, useRef, useSyncExternalStore } from "react";
+import { calcularPerfil, inferAssessmentModeFromAnswers } from "@/lib/assessment";
 import { interpretationsData, pnlStrategies } from "@/data/interpretations";
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from "recharts";
 import html2canvas from "html2canvas";
 
-function getLevel(score: number, maxScore: number, thresholds: {baixa: number, media: number}) {
-  if (score <= thresholds.baixa) return "BAIXO";
-  if (score <= thresholds.media) return "MÉDIO";
-  return "ALTO";
-}
-
-function getShortLabel(cat: string) {
-  if (cat === "Crença Limitante") return "Crenças";
-  if (cat === "Gatilho Emocional") return "Gatilhos";
-  if (cat === "Recurso Interno") return "Recursos";
-  return cat;
-}
+const emptySubscribe = () => () => {};
 
 export default function Resultado() {
   const router = useRouter();
   const { user } = useAuth();
-  const { answers, resetAssessment } = useAssessmentStore();
+  const { answers, testMode, resetAssessment, startAssessment } = useAssessmentStore();
   const [loading, setLoading] = useState(true);
-  const [isMounted, setIsMounted] = useState(false);
-  const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({});
+  const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [sharing, setSharing] = useState(false);
   const shareRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setIsMounted(true);
     const timer = setTimeout(() => setLoading(false), 2000);
     return () => clearTimeout(timer);
   }, []);
 
+  const answerCount = Object.keys(answers).length;
+  const effectiveMode = answerCount > 0 ? inferAssessmentModeFromAnswers(answers) : testMode;
+  const isQuickTest = effectiveMode === "rapido";
+
   const result = useMemo(() => {
     if (!isMounted) return null;
-
-    let scores = { "Crença Limitante": 0, "Gatilho Emocional": 0, "Visual": 0, "Auditivo": 0, "Sinestésico": 0, "Recurso Interno": 0 };
-    let segmentScores = {
-      Carreira: { "Crença Limitante": 0, "Gatilho Emocional": 0, "Visual": 0, "Auditivo": 0, "Sinestésico": 0, "Recurso Interno": 0 },
-      IntEmocional: { "Crença Limitante": 0, "Gatilho Emocional": 0, "Visual": 0, "Auditivo": 0, "Sinestésico": 0, "Recurso Interno": 0 },
-      Financas: { "Crença Limitante": 0, "Gatilho Emocional": 0, "Visual": 0, "Auditivo": 0, "Sinestésico": 0, "Recurso Interno": 0 }
-    };
-
-    Object.entries(answers).forEach(([questionIdStr, optionIndex]) => {
-      const qId = parseInt(questionIdStr);
-      const q = questionsData.find(q => q.id === qId);
-      if (q && optionIndex !== null) {
-        const pts = optionIndex + 1;
-        const cat = q.categoria as keyof typeof scores;
-        scores[cat] += pts;
-        if (qId >= 1 && qId <= 20) segmentScores.Carreira[cat] += pts;
-        else if (qId >= 21 && qId <= 40) segmentScores.IntEmocional[cat] += pts;
-        else if (qId >= 41 && qId <= 60) segmentScores.Financas[cat] += pts;
-      }
-    });
-
-    const crencasLevel = getLevel(scores["Crença Limitante"], 70, { baixa: 23, media: 47 });
-    const gatilhosLevel = getLevel(scores["Gatilho Emocional"], 65, { baixa: 21, media: 43 });
-    const recursosLevel = getLevel(scores["Recurso Interno"], 75, { baixa: 25, media: 50 });
-    
-    const vak = [
-      { name: "VISUAL", score: scores["Visual"] },
-      { name: "AUDITIVO", score: scores["Auditivo"] },
-      { name: "SINESTÉSICO", score: scores["Sinestésico"] }
-    ].sort((a, b) => b.score - a.score);
-    const vakLevel = vak[0].name;
-
-    const profile = profilesData.find(p => 
-      p.crencas === crencasLevel && p.gatilhos === gatilhosLevel && 
-      p.aprendizagem === vakLevel && p.recursos === recursosLevel
-    );
-
-    const radarCategories = ["Recurso Interno", "Gatilho Emocional", "Visual", "Auditivo", "Sinestésico", "Crença Limitante"];
-    const radarCarreira = radarCategories.map(cat => ({ subject: getShortLabel(cat), A: segmentScores.Carreira[cat as keyof typeof scores] }));
-    const radarIE = radarCategories.map(cat => ({ subject: getShortLabel(cat), A: segmentScores.IntEmocional[cat as keyof typeof scores] }));
-    const radarFinancas = radarCategories.map(cat => ({ subject: getShortLabel(cat), A: segmentScores.Financas[cat as keyof typeof scores] }));
-
-    return { 
-      scores, crencasLevel, gatilhosLevel, recursosLevel, vakLevel, profile,
-      radarCarreira, radarIE, radarFinancas
-    };
-  }, [answers, isMounted]);
+    return calcularPerfil(answers, effectiveMode);
+  }, [answers, effectiveMode, isMounted]);
 
   const handleRestart = () => {
     resetAssessment();
     router.push("/");
   };
 
-  const toggleTask = (taskId: string) => {
-    setCheckedTasks(prev => ({ ...prev, [taskId]: !prev[taskId] }));
+  const handleSwitchToFullTest = () => {
+    startAssessment("tradicional");
+    router.push("/questionario?modo=tradicional");
   };
 
   const handleShare = async () => {
@@ -231,6 +176,14 @@ export default function Resultado() {
           <h1 className="text-lg font-black text-brand-blue uppercase mt-1">
             Resultado de Análise de Perfil
           </h1>
+          <span className={`mt-2 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${
+            isQuickTest
+              ? "bg-brand-teal/15 text-brand-teal"
+              : "bg-brand-blue/10 text-brand-blue"
+          }`}>
+            {isQuickTest ? <Zap size={13} /> : <ClipboardList size={13} />}
+            {isQuickTest ? "Teste Rápido • 15 Questões" : "Teste Tradicional • 60 Questões"}
+          </span>
         </div>
         
         <div className="w-full bg-brand-white rounded-3xl p-8 shadow-sm border border-brand-graphite/5 relative overflow-hidden mb-8">
@@ -248,11 +201,16 @@ export default function Resultado() {
         <div className="w-full mb-10">
           <h4 className="text-[12px] font-bold text-brand-graphite/50 uppercase mb-4 pl-2">I.B. Pontuação</h4>
           <div className="grid gap-3">
-            <ProgressBar title="Crenças Limitantes" score={result.scores["Crença Limitante"]} max={70} level={result.crencasLevel} icon={<ShieldAlert size={16} className="text-amber-500" />} colorClass="bg-amber-500" />
-            <ProgressBar title="Gatilhos Emocionais" score={result.scores["Gatilho Emocional"]} max={65} level={result.gatilhosLevel} icon={<Target size={16} className="text-rose-500" />} colorClass="bg-rose-500" />
-            <ProgressBar title="Recursos Internos" score={result.scores["Recurso Interno"]} max={75} level={result.recursosLevel} icon={<Brain size={16} className="text-brand-blue" />} colorClass="bg-brand-blue" />
-            <ProgressBar title={`Estilo Predominante: ${result.vakLevel}`} score={result.scores[result.profile.aprendizagem === "VISUAL" ? "Visual" : result.profile.aprendizagem === "AUDITIVO" ? "Auditivo" : "Sinestésico"]} max={30} level={result.vakLevel} icon={<Sparkles size={16} className="text-indigo-500" />} colorClass="bg-indigo-500" />
+            <ProgressBar title="Crenças Limitantes" score={result.scores["Crença Limitante"]} max={result.maxScores["Crença Limitante"]} level={result.crencasLevel} icon={<ShieldAlert size={16} className="text-amber-500" />} colorClass="bg-amber-500" />
+            <ProgressBar title="Gatilhos Emocionais" score={result.scores["Gatilho Emocional"]} max={result.maxScores["Gatilho Emocional"]} level={result.gatilhosLevel} icon={<Target size={16} className="text-rose-500" />} colorClass="bg-rose-500" />
+            <ProgressBar title="Recursos Internos" score={result.scores["Recurso Interno"]} max={result.maxScores["Recurso Interno"]} level={result.recursosLevel} icon={<Brain size={16} className="text-brand-blue" />} colorClass="bg-brand-blue" />
+            <ProgressBar title={`Estilo Predominante: ${result.vakLevel}`} score={result.scores[result.vakKey]} max={result.maxScores[result.vakKey]} level={result.vakLevel} icon={<Sparkles size={16} className="text-indigo-500" />} colorClass="bg-indigo-500" />
           </div>
+          {isQuickTest && (
+            <p className="text-xs text-brand-graphite/60 mt-3 px-2 leading-relaxed">
+              No Teste Rápido (15 questões), a preferência de aprendizagem é estimada pelos indicadores visuais de organização e estudo. Para um mapeamento completo entre Visual, Auditivo e Sinestésico, realize o Teste Tradicional de 60 questões.
+            </p>
+          )}
         </div>
 
         <div className="w-full bg-brand-white rounded-3xl p-8 shadow-sm border border-brand-graphite/5 mb-10">
@@ -285,9 +243,9 @@ export default function Resultado() {
         </div>
 
         <h3 className="text-[14px] font-black text-brand-blue uppercase tracking-widest mt-4 mb-6 pl-2 w-full">IV. Ilustração Gráfica do Perfil</h3>
-        <RadarSection title="Carreira" data={result.radarCarreira} color="#00b4d8" />
-        <RadarSection title="Inteligência Emocional" data={result.radarIE} color="#0A457D" />
-        <RadarSection title="Finanças" data={result.radarFinancas} color="#2dd4bf" />
+        <RadarSection title={result.segmentTitles.seg1} data={result.radarSeg1} color="#00b4d8" />
+        <RadarSection title={result.segmentTitles.seg2} data={result.radarSeg2} color="#0A457D" />
+        <RadarSection title={result.segmentTitles.seg3} data={result.radarSeg3} color="#2dd4bf" />
 
         {/* INCENTIVO DE CADASTRO (CTA) */}
         {!user && (
@@ -325,8 +283,17 @@ export default function Resultado() {
             )}
           </button>
           
+          {isQuickTest && (
+            <button
+              onClick={handleSwitchToFullTest}
+              className="w-full bg-brand-blue text-white px-5 py-3.5 rounded-[20px] font-bold shadow-md shadow-brand-blue/20 hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <ClipboardList size={18} /> Fazer Teste Tradicional (60 questões)
+            </button>
+          )}
+
           <button onClick={handleRestart} className="text-brand-graphite/50 text-sm font-semibold flex items-center gap-2 hover:text-brand-graphite transition-colors mt-2 p-2">
-            <RefreshCcw size={16} /> Refazer Avaliação Completa
+            <RefreshCcw size={16} /> Voltar e Escolher Novo Teste
           </button>
         </div>
 

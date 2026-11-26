@@ -1,16 +1,23 @@
 "use client";
 
-import { ArrowRight, Brain, Target, ShieldAlert, Sparkles, CheckSquare, Settings, LogIn, History, User as UserIcon, ClipboardList, LogOut } from "lucide-react";
+import { ArrowRight, Clock, Zap, LogIn, History, User as UserIcon, ClipboardList, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { InstallPWAButton } from "@/components/InstallPWAButton";
+import { DailyJourneyCard } from "@/components/DailyJourneyCard";
 import { useAssessmentStore } from "@/store/useAssessmentStore";
+import { AssessmentMode } from "@/data/questions";
 
 export default function Home() {
   const router = useRouter();
-  const resetAssessment = useAssessmentStore((state) => state.resetAssessment);
+  const startAssessment = useAssessmentStore((state) => state.startAssessment);
   const { user, username, logout } = useAuth();
+
+  const handleStartTest = (mode: AssessmentMode) => {
+    startAssessment(mode);
+    router.push(`/questionario?modo=${mode}`);
+  };
 
   return (
     <div className="min-h-screen bg-brand-white text-brand-graphite font-sans">
@@ -51,22 +58,82 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="px-6 pt-6 flex flex-col gap-8">
+      <main className="px-6 pt-6 max-w-4xl mx-auto w-full flex flex-col gap-8">
+        <DailyJourneyCard onStartTest={handleStartTest} />
+
         <section className="bg-brand-light rounded-[32px] p-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-40 h-40 bg-brand-teal/15 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
           
-          <h2 className="text-2xl font-bold mb-3 leading-tight text-brand-blue">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3 leading-tight text-brand-blue">
             Descubra o seu <br /> Perfil Comportamental
           </h2>
-          <p className="text-brand-graphite/80 font-light mb-8 text-base">
-            Conheça a si mesmo para dominar suas estratégias de carreira, relacionamentos e finanças.
+          <p className="text-brand-graphite/80 font-light mb-8 text-base max-w-2xl">
+            Conheça a si mesmo para dominar suas estratégias de carreira, relacionamentos e finanças. Escolha o modelo ideal para o seu momento:
           </p>
           
-          {/* CTA Principal indo para o Questionário */}
-          <Link href="/questionario" className="w-full bg-brand-teal text-white px-7 py-4 rounded-2xl font-medium shadow-xl shadow-brand-teal/20 hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-            <ClipboardList size={20} />
-            Iniciar Avaliação Gratuita
-          </Link>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Opção 1: Teste Rápido */}
+            <div className="bg-brand-white rounded-2xl p-6 border border-brand-teal/25 shadow-sm flex flex-col justify-between gap-5">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-teal bg-brand-teal/10 px-3 py-1 rounded-full">
+                    <Zap size={14} />
+                    Teste Rápido
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-graphite/60">
+                    <Clock size={13} />
+                    2 a 3 min
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-brand-blue mb-1.5">
+                  15 Perguntas Essenciais
+                </h3>
+                <p className="text-sm text-brand-graphite/70 leading-relaxed">
+                  Mapeamento ágil em 3 eixos: Projetos e Desafios, Inteligência Emocional e Gestão de Recursos.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleStartTest("rapido")}
+                className="w-full bg-brand-teal text-white px-5 py-3.5 rounded-xl font-semibold shadow-lg shadow-brand-teal/20 hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Zap size={18} />
+                Iniciar Teste Rápido
+                <ArrowRight size={16} />
+              </button>
+            </div>
+
+            {/* Opção 2: Teste Tradicional */}
+            <div className="bg-brand-white rounded-2xl p-6 border border-brand-blue/15 shadow-sm flex flex-col justify-between gap-5">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-blue bg-brand-blue/10 px-3 py-1 rounded-full">
+                    <ClipboardList size={14} />
+                    Teste Tradicional
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-graphite/60">
+                    <Clock size={13} />
+                    ~10 min
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-brand-blue mb-1.5">
+                  60 Perguntas Completas
+                </h3>
+                <p className="text-sm text-brand-graphite/70 leading-relaxed">
+                  Análise aprofundada com perfil VAK completo (Visual, Auditivo e Sinestésico) em todos os pilares.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleStartTest("tradicional")}
+                className="w-full bg-brand-blue text-white px-5 py-3.5 rounded-xl font-semibold shadow-lg shadow-brand-blue/20 hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <ClipboardList size={18} />
+                Iniciar Teste Tradicional
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          </div>
         </section>
       </main>
 

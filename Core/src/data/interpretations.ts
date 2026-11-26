@@ -52,9 +52,9 @@ export const pnlStrategies = [
   },
   {
     id: 5,
-    title: "Diálogo Interno Reformulado + Diário de Vitória",
+    title: "Diálogo Interno Reformulado + Acompanhamento Diário",
     technique: "Intervenção no diálogo interno e padronização de sucesso.",
     method: "Identificar e reformular palavras e tom da voz interna crítica para uma linguagem apoiadora.",
-    application: "Registrar diariamente pequenas conquistas e ações bem-sucedidas, reforçando a evidência concreta da própria competência e progresso."
+    application: "Praticar diariamente a micro-instrução de PNL no Card de Acompanhamento (30 Dias), reforçando a evidência concreta da própria competência e progresso."
   }
 ];

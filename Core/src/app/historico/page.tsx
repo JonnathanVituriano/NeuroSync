@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
-import { useAssessmentStore } from "@/store/useAssessmentStore";
+import { useAssessmentStore, inferAssessmentModeFromAnswers } from "@/store/useAssessmentStore";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, History, FileText, ArrowRight, Trash2 } from "lucide-react";
@@ -42,9 +42,9 @@ export default function HistoryPage() {
     fetchHistory();
   }, [user, loading, router]);
 
-  const loadOldResult = (answers: any) => {
+  const loadOldResult = (answers: Record<number, number>) => {
     // Carrega as respostas antigas na loja e manda pra página de resultado que vai calcular tudo na hora!
-    setAnswers(answers);
+    setAnswers(answers, inferAssessmentModeFromAnswers(answers));
     router.push("/resultado");
   };
 
@@ -110,6 +110,7 @@ export default function HistoryPage() {
                 const data = new Date(item.date);
                 const formatada = data.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
                 const hora = data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                const isQuick = inferAssessmentModeFromAnswers(item.answers) === "rapido";
 
                 return (
                   <button 
@@ -122,7 +123,16 @@ export default function HistoryPage() {
                         <FileText className="w-6 h-6" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-brand-blue">Avaliação #{history.length - index}</h3>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="font-bold text-brand-blue">Avaliação #{history.length - index}</h3>
+                          <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                            isQuick
+                              ? "bg-brand-teal/15 text-brand-teal"
+                              : "bg-brand-blue/10 text-brand-blue"
+                          }`}>
+                            {isQuick ? "Teste Rápido (15)" : "Tradicional (60)"}
+                          </span>
+                        </div>
                         <p className="text-sm text-brand-graphite/60">Realizada em {formatada} às {hora}</p>
                       </div>
                     </div>
