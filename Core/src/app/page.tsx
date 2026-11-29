@@ -113,7 +113,7 @@ export default function Home() {
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-graphite/60">
                     <Clock size={13} />
-                    ~10 min
+                    ~30 min
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-brand-blue mb-1.5">
